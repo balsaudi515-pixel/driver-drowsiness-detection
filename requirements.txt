@@ -1,0 +1,7 @@
+# Tested model serialization version: scikit-learn 1.6.1
+# Recommended runtime: Python 3.11, Windows 64-bit
+numpy==1.26.4
+scikit-learn==1.6.1
+joblib==1.4.2
+mediapipe==0.10.21
+opencv-contrib-python==4.11.0.86

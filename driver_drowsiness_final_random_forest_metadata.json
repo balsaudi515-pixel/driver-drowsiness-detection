@@ -1,0 +1,37 @@
+{
+    "model": "Random Forest",
+    "task": "Binary driver drowsiness classification",
+    "classes": {
+        "0": "Alert",
+        "10": "Drowsy"
+    },
+    "features_in_order": [
+        "PERCLOS",
+        "Blink_Duration",
+        "Eye_Velocity",
+        "Relative_Pitch",
+        "Blink_Rate"
+    ],
+    "preprocessing": {
+        "Blink_Duration": "Clipped between 0 and 5 seconds",
+        "missing_values": "Median imputation stored inside pipeline",
+        "scaling": "Not required for Random Forest"
+    },
+    "window_seconds": 30,
+    "evaluation": {
+        "method": "Leave-One-Subject-Out",
+        "subjects": 25,
+        "videos": 50,
+        "video_balanced_accuracy": 0.8,
+        "video_macro_f1": 0.8,
+        "correct_videos": 40,
+        "total_videos": 50,
+        "alert_recall": 0.84,
+        "drowsy_recall": 0.76
+    },
+    "model_comparison": {
+        "Random_Forest_video_BA": 0.8,
+        "XGBoost_video_BA": 0.78,
+        "LSTM_video_BA": 0.74
+    }
+}
